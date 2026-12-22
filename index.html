@@ -1,17 +1,491 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Trilha de Inglês</title>
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trilha: inglês do zero</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
-<meta name="theme-color" content="#14365c">
+<meta name="claude:search" content="Curso de inglês para brasileiros iniciantes, com aulas A0, exercícios, áudio, revisão espaçada e backup do progresso. Visual em azul profundo e verde.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef3f7;--card:#fff;--ink:#14365c;--line:#c5d3e0;--hi:#ffd23f;--ok:#17734a;--no:#b3261e;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#0d1b2a;--card:#16283d;--ink:#e8f0f8;--line:#35506e;--ok:#6ddca5;--no:#ff9b93;color-scheme:dark}}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
-main{max-width:560px;margin:auto;padding:20px}
-h1{margin:.3em 0;font-size:2rem}
-button,input{font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:12px;width:100%;box-sizing:border-box;margin:5px 0;text-align:left}
-button{cursor:pointer}button:disabled{cursor:default;opacity:.6}
-button:focus-visible,input:focus-visible{outline:3px solid var(--hi)}
-.go{background:var(--hi);border-color:var(--hi);color:#14365c;font-weight:700;text-align:center}
-.stop{border-left:6px solid var(--hi)}.ok{border-color:var(--ok);color:var(--ok);opacity:1!important}.no{border-color:var(--no);color:var(--no);opacity:1!important}
-</style></head><body><main id="app">Carregando…</main><script src="app.js"></script></body></html>
+:root{--bg:#eef3f8;--card:#fff;--ink:#10233f;--mute:#566a85;--blue:#1d4ed8;--green:#0f766e;--red:#b42318;--line:#d5dfeb;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1830;--card:#142444;--ink:#e8effa;--mute:#a3b4cf;--blue:#8fb0ff;--green:#5eead4;--red:#ffb4a9;--line:#2a3d63;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0c1830;--card:#142444;--ink:#e8effa;--mute:#a3b4cf;--blue:#8fb0ff;--green:#5eead4;--red:#ffb4a9;--line:#2a3d63;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:680px;margin:auto;padding:20px}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.15;margin:.8em 0 .4em}h1{font-size:2.1rem}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+button,input,textarea{font:inherit;color:inherit;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 14px}
+button{cursor:pointer}button:disabled{opacity:.5;cursor:default}.go{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+input,textarea{width:100%}:focus-visible{outline:3px solid var(--green)}
+.box{background:var(--card);border-radius:14px;padding:16px;margin:12px 0}
+.ruler{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin:14px 0}
+.ruler span{border-top:8px solid var(--line);font-size:.85rem;color:var(--mute)}.ruler .on{border-color:var(--green);color:var(--ink);font-weight:700}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.mute{color:var(--mute)}.ok{color:var(--green)}.no{color:var(--red)}.opts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;align-items:start}
+.word{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere}.word summary{cursor:pointer;list-style:none;padding:10px 12px}.word[open]{grid-column:1/-1;border-color:var(--green)}.word p,.word .opts{margin:0;padding:0 12px 10px}
+.new{display:inline;padding:0 2px;border:0;border-radius:3px;background:none;color:var(--red);border-bottom:2px dotted var(--red);font-weight:700}
+.tip{display:inline;padding:0 3px;border:0;border-bottom:2px solid var(--green);border-radius:3px;background:color-mix(in srgb,var(--green) 18%,transparent);font-weight:700}
+</style></head><body><main><nav id="nav"></nav><div id="warn" class="no" role="alert"></div><div id="app">Carregando seu progresso…</div></main>
+<script>
+const L=[
+{t:"Cumprimentos",g:"Cumprimentar alguém e se despedir.",
+e:"Hello é neutro; hi é mais informal. Good evening é para chegar à noite; good night é para se despedir ou ir dormir. A How are you? responde-se, por exemplo, I'm good, thanks. And you?",
+v:[["hello","olá","re-LÔU","Hello, Ana!"],["hi","oi","rái","Hi, how are you?"],["good morning","bom dia","gud MÓR-ning","Good morning, everyone."],["good evening","boa noite (ao chegar)","gud ÍV-ning","Good evening, sir."],["good night","boa noite (ao sair)","gud NÁIT","Good night, see you tomorrow."],["How are you?","Como você está?","ráu ar iú","Hi, Tom. How are you?"],["thank you","obrigado(a)","THÉNK iú (língua entre os dentes)","Thank you very much."],["see you later","até mais","SÍ iú LÊI-ter","Bye, see you later!"]],
+d:"Hi, Sara! How are you? I'm good, thanks. And you? I'm fine. See you later!",
+x:[["c","São 20h e você chega a um jantar. O que diz?","Good evening","Good night é despedida.",["Good night","Good morning"]],["c","O que Sara responde no diálogo?","I'm good, thanks","Ela agradece e devolve com And you?",["I'm tired","Good night"]],["t","Complete: How ___ you?","are","Com you usamos are."],["o","Monte: Até mais!","see you later","A ordem é see + you + later."],["t","Traduza: bom dia","good morning","Morning é manhã."],["l","Ouça e escreva.","thank you very much","Very much reforça o agradecimento."],["t","Corrija o erro: I'm good, thank. (escreva a frase)","i'm good thanks|i am good thanks|i'm good thank you|i am good thank you","Diz-se thanks ou thank you, nunca só thank."]],
+s:"Cumprimente um colega, pergunte como ele está e despeça-se."},
+{t:"Apresentar-se",g:"Dizer seu nome, sua origem e usar I am / you are.",
+e:"To be significa ser ou estar. I am (I'm), you are (you're). Negativa: I'm not. Pergunta: Are you Brazilian? Yes, I am. / No, I'm not. Atenção: em inglês o sujeito é obrigatório (I'm Ana, nunca Am Ana).",
+v:[["I","eu","ái","I am a student."],["you","você","iú","You are my friend."],["my name is","meu nome é","mái NÊIM iz","My name is Lucas."],["I'm from","eu sou de","áim from","I'm from Brazil."],["Brazilian","brasileiro(a)","bra-ZÍL-ian","She and I are Brazilian."],["student","estudante","STÚ-dent (sem “i” antes do s)","I'm a student."],["Nice to meet you","Prazer em conhecer","náis tu MÍT iú","Nice to meet you, John."],["What's your name?","Qual é seu nome?","uóts iór NÊIM","Hi! What's your name?"]],
+d:"Hello! My name is John. What's your name? I'm Bia. I'm from Brazil. Nice to meet you, Bia.",
+x:[["c","De onde Bia é?","Brazil","Ela diz I'm from Brazil.",["England","Canada"]],["t","Complete: I ___ a student.","am","Com I usamos am."],["c","Escolha a pergunta correta.","Are you Brazilian?","Na pergunta, o verbo vem antes do sujeito.",["You are Brazilian are?","Do you are Brazilian?"]],["o","Monte: Qual é seu nome?","what's your name","What's = what is."],["t","Traduza: Eu sou do Brasil.","i'm from brazil|i am from brazil","From indica origem."],["t","Negue: I am from England.","i'm not from england|i am not from england","Basta colocar not depois de am."],["l","Ouça e escreva.","nice to meet you","Usado ao conhecer alguém."]],
+s:"Apresente-se: nome, origem e ocupação. Depois pergunte o nome da outra pessoa."},
+{t:"Alfabeto e soletrar",g:"Soletrar seu nome e entender letras ditadas.",
+e:"Cuidado com as trocas comuns: A soa “êi”, E soa “í”, I soa “ái”. G é “djí” e J é “djêi”. Para pedir a grafia: How do you spell that?",
+v:[["A","letra A","êi","A as in apple."],["E","letra E","í","E as in egg."],["I","letra I","ái","I as in ice."],["G","letra G","djí","G as in good."],["J","letra J","djêi","J as in John."],["R","letra R","ár","R as in red."],["W","letra W","DÂ-bol iú","W as in water."],["How do you spell that?","Como se soletra?","ráu du iú SPÉL dét","Sorry, how do you spell that?"]],
+d:"What's your last name? It's Reis. How do you spell that? R, E, I, S.",
+x:[["c","Qual letra soa como “ái”?","I","A soa êi e E soa í.",["E","A"]],["c","Como se soletra o sobrenome no diálogo?","R-E-I-S","E soa í e I soa ái.",["R-I-E-S","R-A-I-S"]],["l","Ouça as letras e escreva a palavra.|J, O, H, N","john","J é djêi."],["l","Ouça as letras e escreva a palavra.|G, I, L","gil","G é djí; I é ái."],["o","Monte: Como se soletra isso?","how do you spell that","Perguntas usam do antes de you."],["t","Complete: How do you ___ that? (soletrar)","spell","Spell = soletrar."]],
+s:"Soletre em voz alta seu nome e sobrenome."},
+{t:"Números",g:"Contar até 20 e dizer sua idade.",
+e:"Idade usa to be: I am twenty years old (nunca I have twenty years). Compare thirteen (13, força no fim) com thirty (30, força no começo). Pergunta: How old are you?",
+v:[["one","um","uân","One coffee, please.","wʌn"],["two","dois","tú","I have two brothers.","tu"],["three","três","thrí (língua nos dentes)","Three days.","θri"],["five","cinco","fáiv","Five minutes.","faɪv"],["ten","dez","tén","Ten dollars.","tɛn"],["thirteen","treze","ther-TÍN","She is thirteen.","θɜrˈtin"],["twenty","vinte","TUÉN-ti","I am twenty years old.","ˈtwɛnti"],["How old are you?","Quantos anos você tem?","rráu ôuld ar iú","How old are you, Leo?","haʊ oʊld ər ju"]],
+d:"How old are you, Leo? I am twenty years old. And your sister? She is thirteen.",
+x:[["c","Quantos anos tem Leo?","20","Twenty é 20.",["12","13"]],["t","Escreva 3 em inglês.","three","Três é three."],["t","Complete: I ___ ten years old.","am","Idade usa to be."],["o","Monte: Quantos anos você tem?","how old are you","How old vem primeiro."],["l","Ouça e escreva por extenso.","thirteen","A força está no fim."],["c","Qual frase está correta?","I am five.","Não se usa have para idade.",["I have five years.","I have five."]]],
+s:"Conte de um até dez e diga sua idade."},
+{t:"Dias e meses",g:"Dizer o dia e o mês de um compromisso.",
+e:"Dias e meses sempre começam com maiúscula. Use on com dias (on Monday) e in com meses (in May).",
+v:[["Monday","segunda-feira","MÂN-dei","See you on Monday.","ˈmʌndeɪ"],["Tuesday","terça-feira","TÚZ-dei","I work on Tuesday.","ˈtuzdeɪ"],["Friday","sexta-feira","FRÁI-dei","Today is Friday.","ˈfraɪdeɪ"],["Sunday","domingo","SÂN-dei","Sunday is great.","ˈsʌndeɪ"],["January","janeiro","DJÉ-niu-é-ri","It is January.","ˈdʒænjuɛri"],["May","maio","mêi","My birthday is in May.","meɪ"],["July","julho","dju-LÁI","We travel in July.","dʒuˈlaɪ"],["today","hoje","tâ-DÊI","What day is it today?","təˈdeɪ"]],
+d:"What day is it today? It is Friday. When is your birthday? It is in July.",
+x:[["c","Quando é o aniversário?","Julho","July é julho.",["Janeiro","Maio"]],["t","Complete: See you ___ Monday.","on","Dias usam on."],["t","Complete: My birthday is ___ May.","in","Meses usam in."],["o","Monte: Que dia é hoje?","what day is it today","What day abre a pergunta."],["l","Ouça e escreva.","Tuesday","Tuesday é terça."],["t","Traduza: domingo","Sunday","Começa com maiúscula."]],
+s:"Diga que dia é hoje e em que mês você faz aniversário."},
+{t:"Pronomes e primeiras frases",g:"Falar de outras pessoas com he, she, it, we e they.",
+e:"He, she e it usam is. We, you e they usam are. It é para coisas e animais em geral. Negativa: He is not (isn't). Pergunta: Is she a teacher?",
+v:[["he","ele","rrí","He is my father.","hi"],["she","ela","chí","She is a teacher.","ʃi"],["it","ele, ela (coisa)","it, curto","It is a book.","ɪt"],["we","nós","uí","We are friends.","wi"],["they","eles, elas","dêi (língua nos dentes)","They are at home.","ðeɪ"],["teacher","professor(a)","TÍ-tcher","He is a teacher.","ˈtitʃər"],["friend","amigo(a)","frénd","She is my friend.","frɛnd"],["at home","em casa","ét rrôum","I am at home.","ət hoʊm"]],
+d:"This is Ana. She is a teacher. This is Tom. He is not a teacher. They are friends.",
+x:[["c","Quem é professora?","Ana","She is a teacher.",["Tom","Os dois"]],["t","Complete: She ___ my friend.","is","She usa is."],["t","Complete: They ___ at home.","are","They usa are."],["o","Monte: Ela é professora?","is she a teacher","Is vem antes de she."],["t","Traduza: Nós somos amigos.","we are friends|we're friends","We usa are."],["l","Ouça e escreva.","he is at home|he's at home","At home é em casa."]],
+s:"Apresente duas pessoas: diga quem são e o que são."},
+{t:"Sons e primeiras palavras",g:"Distinguir vogais curtas e longas e não acrescentar vogal no fim.",
+e:"Vogais são a, e, i, o, u; as demais letras costumam ser consoantes. A escrita nem sempre indica o som. Ship tem i curto e sheep tem i longo. Em cat e book, não diga “quéti” nem “búqui”.",
+v:[["ship","navio","chip, curto","The ship is big.","ʃɪp"],["sheep","ovelha","chiip, longo","The sheep is white.","ʃip"],["cat","gato","két","It is a cat.","kæt"],["book","livro","buk","This is my book.","bʊk"],["food","comida","fuud","The food is good.","fud"],["house","casa","rráus","My house is small.","haʊs"],["think","pensar","think (língua nos dentes)","I think so.","θɪŋk"],["water","água","UÓ-rer","Water, please.","ˈwɔtər"]],
+d:"Look at the ship. Now look at the sheep. The cat is in the house.",
+x:[["c","Qual palavra tem vogal longa?","sheep","Sheep tem /i/ longo.",["ship","cat"]],["l","Ouça e escreva.","sheep","Vogal longa: sheep."],["c","Onde está o gato?","Na casa","In the house.",["No navio","Na escola"]],["t","Traduza: livro","book","Termina no som de k."],["t","Traduza: água","water","No inglês americano o t soa como r fraco."],["o","Monte: Esta é minha casa.","this is my house","This is apresenta algo."]],
+s:"Repita ship e sheep, depois cat e book sem vogal no final."},
+{t:"A1: Família e posse",g:"Falar da sua família com my, your, his e her.",e:"My é meu ou minha, your é seu, his é dele e her é dela. A escolha depende de quem possui: his mother é a mãe dele. Para plural, a palavra my não muda: my brothers.",
+v:[["mother","mãe","MÂ-dher","My mother is a nurse.","ˈmʌðər"],["father","pai","FÁ-dher","His father is tall.","ˈfɑðər"],["sister","irmã","SÍS-ter","Her sister is ten.","ˈsɪstər"],["brother","irmão","BRÂ-dher","My brother is at home.","ˈbrʌðər"],["parents","pais (pai e mãe)","PÉ-rents","My parents are from Bahia.","ˈpɛrənts"],["children","filhos, crianças","TCHÍL-drân","They have two children.","ˈtʃɪldrən"],["his","dele","rriz","His name is Paul.","hɪz"],["her","dela","rrâr","Her name is Julia.","hɜr"]],
+d:"This is my friend Julia. Her mother is a teacher. Her brother is Paul. His father is a nurse.",
+x:[["c","Qual é a profissão da mãe de Julia?","Professora","Her mother is a teacher.",["Enfermeira","Estudante"]],["t","Complete: Paul is a student. ___ name is Paul.","his","Paul é homem: his."],["t","Complete: Julia and ___ sister. (dela)","her","Dela é her."],["t","Traduza: meus pais","my parents","Parents são pai e mãe."],["o","Monte: O nome dela é Julia.","her name is Julia","Her vem antes do nome."],["l","Ouça e escreva.","my brother","Brother é irmão."]],s:"Apresente duas pessoas da sua família."},
+{t:"A1: Rotina",g:"Contar o que você faz todos os dias com o simple present.",e:"Com I, you, we e they o verbo fica na forma base: I work. Com he, she e it recebe s: she works. Negativa: I don't work; he doesn't work. Pergunta: Do you work? Does she work?",
+v:[["wake up","acordar","uêik âp","I wake up at six.","weɪk ʌp"],["have breakfast","tomar café da manhã","rrév BRÉK-fâst","We have breakfast at home.","hæv ˈbrɛkfəst"],["work","trabalhar","uârk","She works in a bank.","wɜrk"],["study","estudar","STÂ-di","I study English at night.","ˈstʌdi"],["go home","ir para casa","gôu rrôum","They go home at five.","ɡoʊ hoʊm"],["go to bed","ir dormir","gôu tâ béd","I go to bed at eleven.","ɡoʊ tə bɛd"],["every day","todo dia","ÉV-ri dêi","He walks every day.","ˈɛvri deɪ"],["usually","geralmente","IÚ-ju-â-li","I usually study at night.","ˈjuʒuəli"]],
+d:"I wake up at six. I have breakfast and go to work. My sister studies at night. We go to bed at eleven.",
+x:[["c","Quando a irmã estuda?","À noite","She studies at night.",["De manhã","À tarde"]],["t","Complete: She ___ in a bank. (work)","works","He, she e it recebem s."],["t","Complete: I ___ work on Sunday. (negativa)","don't|do not","Com I usamos don't."],["o","Monte: Você estuda todo dia?","do you study every day","Do abre a pergunta."],["t","Traduza: Eu acordo.","I wake up","Wake up é acordar."],["l","Ouça e escreva.","I go to bed","Go to bed é ir dormir."]],s:"Conte três coisas que você faz todos os dias."}];
+const $=id=>document.getElementById(id),day=(d=new Date)=>d.toLocaleDateString('sv');
+let S={version:1,done:{},cards:{},days:[],log:[]},db,canSave=true;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const norm=s=>s.toLowerCase().replace(/’/g,"'").replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();
+const mix=a=>a.map(v=>[Math.random(),v]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+const warn=m=>$('warn').textContent=m;
+function open(){return new Promise((ok,no)=>{const r=indexedDB.open('trilha',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+function save(){if(!canSave)return;try{const t=db.transaction('kv','readwrite');t.objectStore('kv').put(S,'state');t.onabort=t.onerror=()=>warn('Não foi possível salvar. Exporte um backup.')}catch(e){warn('Não foi possível salvar. Exporte um backup.')}}
+function mark(){if(!S.days.includes(day()))S.days.push(day());save()}
+const score=v=>(/natural|neural/i.test(v.name)?8:0)+(/premium|enhanced|siri/i.test(v.name)?6:0)+(/google us|samantha|aria|jenny|ava/i.test(v.name)?4:0)+(/en[-_]US/i.test(v.lang)?3:0);
+const voices=()=>window.speechSynthesis?speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>score(b)-score(a)):[];
+let chosen='';try{chosen=localStorage.getItem('voz')||''}catch(e){}
+function say(t,r=.9){if(!window.speechSynthesis)return warn('Este navegador não reproduz áudio.');const list=voices(),v=list.find(x=>x.name===chosen)||list[0];if(!v&&speechSynthesis.getVoices().length)return warn('Não há voz em inglês neste aparelho. Instale uma nas configurações de voz do sistema.');warn('');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);if(v)u.voice=v;u.lang=v?v.lang:'en-US';u.rate=r;speechSynthesis.speak(u)}
+function picker(box){const s=document.createElement('select');s.setAttribute('aria-label','Voz em inglês');s.style.cssText='font:inherit;max-width:100%;padding:8px;margin-right:8px';const fill=()=>{s.innerHTML='';voices().forEach(v=>s.add(new Option(v.name+' ('+v.lang+')',v.name,false,v.name===chosen)))};fill();window.speechSynthesis&&(speechSynthesis.onvoiceschanged=fill);s.onchange=()=>{chosen=s.value;try{localStorage.setItem('voz',chosen)}catch(e){}};box.append(s,btn('Testar voz',()=>say('Hello! How are you? Nice to meet you.')))}
+const P={'hello':['həˈloʊ','rre-LÔU'],'hi':['haɪ','rrái'],'good morning':['ɡʊd ˈmɔrnɪŋ','gud MÓR-nin (sem “gue” no fim)'],'good evening':['ɡʊd ˈivnɪŋ','gud ÍV-nin'],'good night':['ɡʊd naɪt','gud náit (sem “tchi” no fim)'],'How are you?':['haʊ ər ju','rráu ər iú'],'thank you':['ˈθæŋk ju','THÉNK iú (TH soprado, língua entre os dentes)'],'see you later':['si ju ˈleɪtər','SÍ iú LÊI-rer'],'I':['aɪ','ái'],'you':['ju','iú'],'my name is':['maɪ neɪm ɪz','mái nêim iz'],"I'm from":['aɪm frʌm','áim frâm (lábios fechados no m)'],'Brazilian':['brəˈzɪliən','brâ-ZÍL-iân'],'student':['ˈstudənt','STÚ-dânt (sem “i” antes do s)'],'Nice to meet you':['naɪs tə ˈmitʃu','náis tâ MÍ-tchu'],"What's your name?":['wʌts jər neɪm','uâts iór nêim'],'A':['eɪ','êi'],'E':['i','í'],'I ':['aɪ','ái'],'G':['dʒi','djí'],'J':['dʒeɪ','djêi'],'R':['ɑr','ár (língua recuada, sem vibrar)'],'W':['ˈdʌbəlju','DÂ-bâl-iú'],'How do you spell that?':['haʊ də jə spɛl ðæt','rráu dâ iâ spél dét']};
+function btn(text,fn,cls){const b=document.createElement('button');b.textContent=text;b.onclick=fn;if(cls)b.className=cls;return b}
+function el(html,tag='div',cls='box'){const d=document.createElement(tag);d.className=cls;d.innerHTML=html;$('app').append(d);return d}
+const clear=()=>{$('app').innerHTML='';window.speechSynthesis&&speechSynthesis.cancel();document.querySelector('[role=tooltip]')?.setAttribute('hidden','');scrollTo(0,0)};
+const passed=i=>(S.done[i]?.best||0)>=80;
+const due=()=>Object.entries(S.cards).filter(([,c])=>c.due<=Date.now());
+function streak(){let d=new Date,n=0;if(!S.days.includes(day(d)))d.setDate(d.getDate()-1);while(S.days.includes(day(d))){n++;d.setDate(d.getDate()-1)}return n}
+function home(){clear();const n=L.filter((_,i)=>passed(i)).length,next=L.findIndex((_,i)=>!passed(i));
+el(`<h1>Seu inglês começa aqui</h1><div class="ruler">${['A0','A1','A2','B1','B2','C1','C2'].map((a,i)=>`<span class="${i?'':'on'}">${a}</span>`).join('')}</div><p>${n} de ${L.length} aulas dominadas. Sequência: ${streak()} dia(s). Revisões pendentes: ${due().length}.</p>`,'div','');
+game();summary();const c=el('<h2>Meu curso: A0 e início do A1</h2>');
+if(Object.keys(S.focus||{}).length){const r=document.createElement('div');r.className='row';r.innerHTML='<span>Minhas palavras<br><small class="mute">Treino com o seu vocabulário</small></span>';r.append(btn('Treinar',practice));c.append(r)}
+L.forEach((l,i)=>{const lock=i>0&&!passed(i-1),r=document.createElement('div');r.className='row';r.innerHTML=`<span>${l.t}<br><small class="mute">${S.done[i]?(S.done[i].test?'Dispensada pelo teste (pode abrir e revisar)':'Melhor nota: '+S.done[i].best+'%'):lock?'Exige 80% na aula anterior':'Ainda não feita'}</small></span>`;const b=btn(i===next?'Continuar':'Abrir',()=>lesson(i),i===next?'go':'');b.disabled=lock;r.append(b);c.append(r)});
+if(S.log.length)el('<h3>Histórico</h3>'+S.log.slice(-5).reverse().map(h=>`<div>${esc(h.d)}: ${L[h.i]?.t||''}, ${Number(h.p)}%</div>`).join(''))}
+function lesson(i){clear();const l=L[i];el(`<h1>${l.t}</h1><p>${l.g}</p><h3>Entenda a regra</h3><p>${l.e}</p>`);rules(i);
+const v=el('<h3>Vocabulário</h3><p class="mute">Pronúncia aproximada. Ouça e repita em voz alta.</p>');
+l.v.forEach(w=>{const r=document.createElement('div');r.className='row';const [ipa,pt]=P[w[0]]||[w[4],w[2]];r.innerHTML=`<span><b>${w[0]}</b>: ${w[1]}<br>/${ipa}/, soa como ${pt}<br><span class="mute">${w[3]}</span><br><small>Tradução: ${w[5]}</small></span>`;const a=document.createElement('div');a.className='opts';a.append(btn('Ouvir',()=>say(w[0]+'.',.85)),btn('Devagar',()=>say(w[0]+'.',.55)),btn('Frase',()=>say(w[3])));r.append(a);v.append(r)});
+picker(v);
+const d=el('<h3>Escuta</h3><p>Acompanhe o texto enquanto ouve. Depois feche a transcrição e tente só de ouvido.</p>');
+d.append(btn('Ouvir diálogo',()=>say(spoken(l.d))),btn('Devagar',()=>say(spoken(l.d),.65)));d.insertAdjacentHTML('beforeend',`<details open><summary>Diálogo escrito</summary>${hl(l.d).split('\n').map(s=>`<p>${s}</p>`).join('')}</details><details><summary>Ver tradução</summary>${l.tr.split('\n').map(s=>`<p>${s}</p>`).join('')}</details>`);
+$('app').append(btn('Começar exercícios',()=>quiz(i),'go'))}
+function quiz(i){const q=mix(L[i].x);let k=0,hits=0;
+(function show(){clear();if(k===q.length)return finish();
+const [type,p,ans,why,opts]=q[k],[text,audio]=p.split('|'),acc=ans.split('|');
+const box=el(`<p class="mute">Exercício ${k+1} de ${q.length}</p><h2>${text}</h2>`);let answered=false;
+const check=val=>{if(answered||!val.trim())return;answered=true;const ok=acc.some(a=>norm(a)===norm(val));if(ok)hits++;else S.cards['x'+i+':'+p]={q:text+(type==='l'?' (áudio)':''),a:acc[0],say:type==='l'?audio||acc[0]:'',due:0,int:0};mark();
+box.querySelectorAll('button,input').forEach(e=>e.disabled=true);box.insertAdjacentHTML('beforeend',`<p class="${ok?'ok':'no'}" role="status">${ok?'Certo.':'Resposta: '+esc(acc[0])+'.'} ${why}</p>`);box.append(btn('Próximo',()=>{k++;show()},'go'))};
+if(type==='l')box.append(btn('Ouvir',()=>say(audio||acc[0],.7)));
+const o=document.createElement('div');o.className='opts';box.append(o);
+if(type==='c')mix([ans,...opts]).forEach(x=>o.append(btn(x,()=>check(x))));
+else if(type==='o'){const out=document.createElement('p'),picked=[];box.append(out);mix(ans.split(' ')).forEach(w=>{const b=btn(w,()=>{picked.push(w);b.disabled=true;out.textContent=picked.join(' ')});o.append(b)});box.append(btn('Limpar',()=>show()),btn('Verificar',()=>check(picked.join(' '))))}
+else{const n=document.createElement('input');n.setAttribute('aria-label','Sua resposta');n.onkeydown=e=>{if(e.key==='Enter')check(n.value)};o.append(n);n.placeholder='Digite sua resposta aqui';box.append(btn('Verificar',()=>check(n.value),'go'));n.focus()}})();
+function finish(){const pc=Math.round(hits/q.length*100),old=S.done[i]?.best||0;S.done[i]={best:Math.max(old,pc)};S.log.push({d:day(),i,p:pc});
+L[i].v.forEach(w=>{S.cards['v'+i+':'+w[0]]??={q:'Em inglês: '+w[1],a:w[0],say:w[0],due:0,int:0}});mark();
+el(`<h1>${pc}%</h1><p>${hits} acertos, ${q.length-hits} erros. ${pc>=80?'Aula dominada.':'Releia a explicação e tente de novo; é preciso 80%.'} Vocabulário e erros foram para a revisão.</p><h3>Agora fale</h3><p>${L[i].s}</p>`);
+$('app').append(btn('Voltar ao curso',home,'go'),btn('Refazer aula',()=>lesson(i)))}}
+function review(){clear();const d=due()[0];if(!d){el('<h2>Nada para revisar agora</h2><p>Os itens voltam na data programada.</p>');return}
+const [,c]=d,b=el(`<p class="mute">${due().length} pendente(s). Responda de memória, em voz alta ou escrevendo.</p><h2>${esc(c.q)}</h2><input aria-label="Sua resposta">`);
+if(c.say&&c.q.includes('áudio'))b.append(btn('Ouvir',()=>say(c.say,.7)));
+const show=btn('Mostrar resposta',()=>{show.remove();b.insertAdjacentHTML('beforeend',`${(v=>v?`<p class="${norm(v)===norm(c.a)?'ok':''}">${norm(v)===norm(c.a)?'Você acertou.':'Sua resposta: '+esc(v)}</p>`:'')(b.querySelector('input').value.trim())}<h3>${esc(c.a)}</h3><p>Como foi lembrar? Se errou, marque “Muito difícil”.</p>`);if(c.say)b.append(btn('Ouvir',()=>say(c.say)));const o=document.createElement('div');o.className='opts';b.append(o);
+[['Muito difícil',0],['Difícil',1.2],['Fácil',2.5],['Muito fácil',4]].forEach(([n,f])=>o.append(btn(n,()=>{c.int=f?Math.max(1,Math.round((c.int||1)*f)):0;c.due=Date.now()+(c.int?c.int*864e5:6e5);const h=(S.rev??={})[day()]??=[];if(!h.includes(d[0]))h.push(d[0]);const fw=d[0].startsWith('f:')&&S.focus?.[d[0].slice(2)];if(fw){if(f>=2.5&&!fw.ok.includes(day()))fw.ok.push(day());if(fw.ok.length<3){c.int=Math.min(c.int,1);c.due=Date.now()+(c.int?864e5:6e5)}}mark();review()})))},'go');b.append(show);const n=b.querySelector('input');n.placeholder='Digite e aperte Enter';n.onkeydown=e=>{if(e.key==='Enter'&&show.isConnected)show.click()};n.focus()}
+function summary(){const p=S.plan;if(!p){const b=el('<h2>Seu plano</h2><p>Defina objetivo e prazo, e teste seu nível.</p>');b.append(btn('Montar meu plano',planView,'go'));return}
+const rem=L.slice(0,7).filter((_,i)=>!passed(i)).length,left=Math.ceil((new Date(p.date+'T23:59')-Date.now())/864e5),cap=Number(p.days)*Number(p.min)*.75/20,need=Math.ceil(rem/Math.max(1,left/7));
+const week=new Set(S.log.filter(h=>h.i<7&&h.p>=80&&Date.now()-new Date(h.d+'T00:00')<7*864e5).map(h=>h.i)).size;
+let m;if(!rem)m='Você concluiu o A0 disponível. Mantenha as revisões em dia.';else if(left<=0)m='O prazo passou. Escolha uma nova data em Meu plano.';else{m=`Faltam ${rem} aula(s) e ${left} dia(s). Meta: ${need} aula(s) por semana. Dominadas com exercícios nos últimos 7 dias: ${week}.`;if(Math.floor(cap*left/7)<rem)m+=' O prazo está apertado: aumente o tempo de estudo ou adie a data.'}
+el(`<h2>Seu plano: ${esc(p.goal)}</h2><p>${m}</p><p class="mute">Estimativa para concluir o A0, contando 20 min por aula e um quarto do tempo para revisão.</p>`)}
+function planView(){clear();const p=S.plan||{goal:'Viagem',min:30,days:5,date:day(new Date(Date.now()+42*864e5))};
+const sel=(id,label,list,v)=>`<p><label>${label}<br><select id="${id}" style="font:inherit;padding:8px">${list.map(o=>`<option ${o==v?'selected':''}>${o}</option>`).join('')}</select></label></p>`;
+const b=el('<h2>Meu plano</h2>'+sel('goal','Objetivo',['Viagem','Trabalho','Estudos e provas','Conversação'],p.goal)+sel('min','Minutos por dia',[15,30,45,60],p.min)+sel('days','Dias por semana',[2,3,4,5,6,7],p.days)+'<p><label>Prazo para concluir o A0<input type="date" id="date"></label></p>');$('date').value=p.date;$('date').min=day();
+const keep=()=>{if(!$('date').value||$('date').value<day()){warn('Escolha uma data a partir de hoje.');return false}warn('');S.plan={goal:$('goal').value,min:+$('min').value,days:+$('days').value,date:$('date').value};save();return true};
+if(S.placement)b.append(btn('Ver último teste',report));b.append(btn('Salvar e fazer o teste de nível',()=>keep()&&test(),'go'),btn('Nunca estudei inglês: salvar e começar',()=>keep()&&home()))}
+function test(){let i=0,k=0,skipped=0,hit=0;const log=[];while(i<7&&passed(i))i++;
+(function show(){clear();if(i>=7||k<0){if(log.length){S.placement={log,skipped,stop:i<7?i:-1};save()}S.placement?report():home();return}
+const [type,prompt,ans]=L[i].x.filter(e=>e[0]!=='c')[k],[text,audio]=prompt.split('|'),acc=ans.split('|');
+const b=el(`<p class="mute">Teste: ${L[i].t}, pergunta ${k+1} de 3</p><h2>${text}</h2>${type==='o'?'<p>Palavras: '+mix(acc[0].split(' ')).join(', ')+'</p>':''}<input aria-label="Sua resposta">`),n=b.querySelector('input');
+if(type==='l')b.append(btn('Ouvir',()=>say(audio||acc[0],.7)));
+const answer=val=>{const ok=acc.some(a=>norm(a)===norm(val));log.push({i,q:text+(type==='l'?' (escuta)':''),u:val,a:acc[0],ok,why:L[i].x.filter(e=>e[0]!=='c')[k][3]});if(ok)hit++;if(++k===3){if(hit===3){S.done[i]={best:100,test:true};L[i].v.forEach(w=>{S.cards['v'+i+':'+w[0]]??={q:'Em inglês: '+w[1],a:w[0],say:w[0],due:0,int:0}});mark();skipped++;i++;k=0;while(i<7&&passed(i))i++}else k=-1;hit=0}show()};
+n.onkeydown=e=>{if(e.key==='Enter'&&n.value.trim())answer(n.value)};b.append(btn('Responder',()=>n.value.trim()&&answer(n.value),'go'),btn('Não sei',()=>answer('')));n.type='text';n.autocomplete='off';n.placeholder='Digite sua resposta aqui';n.focus()})()}
+function report(){clear();const r=S.placement,n=r.log.filter(x=>x.ok).length,s=r.stop;
+const why=s<0?'Você acertou as três perguntas de cada aula testada, então não há aula do A0 pendente neste teste. Os níveis seguintes ainda não estão disponíveis.':`Seu plano começa em “${L[s].t}” porque você acertou ${r.log.filter(x=>x.i===s&&x.ok).length} de 3 perguntas dessa aula, e a dispensa exige as 3. O teste parou aí: as aulas seguintes não foram avaliadas.`;
+el(`<h2>Resultado do teste</h2><p>${n} acerto(s) e ${r.log.length-n} erro(s). ${Number(r.skipped)} aula(s) dispensada(s).</p><h3>Por que este plano</h3><p>${why}</p>`);
+summary();const p=S.plan;if(p)el(`<p>Seu tempo: ${Number(p.days)} dias de ${Number(p.min)} min por semana. Reservando três quartos para aulas de 20 min, cabem cerca de ${Math.floor(p.days*p.min*.75/20)} aula(s) por semana.</p>`);
+r.log.forEach(x=>el(`<p class="${x.ok?'ok':'no'}"><b>${x.ok?'Acerto':'Erro'}</b> em ${L[x.i]?.t||''}</p><p>${esc(x.q)}<br>Sua resposta: ${esc(x.u)||'não sei'}${x.ok?'':'<br>Resposta correta: '+esc(x.a)}</p><p class="mute">${esc(x.why)}</p>`));
+$('app').append(btn('Ir para meu curso',home,'go'))}
+function stats(){const best={};S.log.forEach(h=>best[h.i]=Math.max(best[h.i]||0,Number(h.p)));const rev=Object.values(S.rev||{}).reduce((a,x)=>a+x.length,0),xp=Object.values(best).reduce((a,x)=>a+x,0)+Object.values(S.read||{}).reduce((a,x)=>a+Number(x),0)+5*rev,ranks=[['Bronze',0],['Prata',200],['Ouro',450],['Platina',700],['Diamante',950],['Elite',1300]];let r=0;while(ranks[r+1]&&xp>=ranks[r+1][1])r++;return{xp,rev,best,rank:ranks[r][0],next:ranks[r+1]}}
+function game(){const s=stats(),n=(S.rev?.[day()]||[]).length,miss=[['Estudar hoje',S.days.includes(day())],[`Revisar 5 itens (${Math.min(n,5)}/5)`,n>=5],['Fazer uma aula com 80% ou mais',S.log.some(h=>h.d===day()&&h.p>=80)]];
+el(`<h2>Patente ${s.rank}: ${s.xp} XP</h2><p>${s.next?`Faltam ${s.next[1]-s.xp} XP para ${s.next[0]}.`:'Você chegou à maior patente.'}</p>${s.next?`<progress max="${s.next[1]}" value="${s.xp}" style="width:100%" aria-label="XP"></progress>`:''}<h3>Missões de hoje</h3>${miss.map(([t,ok])=>`<div class="${ok?'ok':''}">${ok?'✓':'○'} ${t}</div>`).join('')}`)}
+function arena(){clear();game();const s=stats(),m=Object.values(s.best).filter(p=>p>=80).length;
+el('<h2>Medalhas</h2>'+[['Primeira aula dominada',m>=1],['3 dias seguidos',streak()>=3],['7 dias seguidos',streak()>=7],['20 revisões',s.rev>=20],['Todas as aulas do A0 com 80% nos exercícios',[0,1,2,3,4,5,6].every(i=>s.best[i]>=80)]].map(([t,ok])=>`<div class="row"><span>${t}</span><b class="${ok?'ok':'mute'}">${ok?'Conquistada':'Em aberto'}</b></div>`).join(''));
+el('<h3>Como ganhar XP</h3><p>Sua melhor nota em cada aula vale XP, então repetir a mesma nota não soma. Cada item revisado vale 5 XP, uma vez por dia. A patente mede seu progresso, não sua posição contra outras pessoas.</p>')}
+const focusKey=t=>t.trim().toLowerCase().replace(/[?!.]+$/,'');
+const CATS=['Conversa','Pessoas e família','Casa e rotina','Comida','Viagens','Trabalho e estudos','Natureza e animais','Números e tempo','Alfabeto','Outros'];
+const BANK=Object.fromEntries(Object.entries({
+'Viagens':`travel|I love to travel on vacation.|Eu adoro viajar nas férias.
+trip|Our trip starts on Friday.|Nossa viagem começa na sexta.
+airport|We get to the airport early.|Chegamos cedo ao aeroporto.
+flight|My flight leaves at nine.|Meu voo sai às nove.
+ticket|I have my ticket on my phone.|Estou com a passagem no celular.
+passport|Please show your passport.|Mostre seu passaporte, por favor.
+luggage|My luggage is very heavy.|Minha bagagem está muito pesada.
+suitcase|There is a red suitcase by the door.|Há uma mala vermelha perto da porta.
+hotel|The hotel is near the beach.|O hotel fica perto da praia.
+beach|We walk on the beach in the morning.|Caminhamos na praia de manhã.
+map|She looks at the map.|Ela olha o mapa.
+train|The train is on time.|O trem está no horário.
+bus|I take the bus to the city.|Eu pego o ônibus para a cidade.
+ship|The ship is in the port.|O navio está no porto.`,
+'Comida':`food|The food here is great.|A comida aqui é ótima.
+water|Can I have some water?|Pode me trazer água?
+coffee|I drink coffee in the morning.|Eu tomo café de manhã.
+bread|This bread is fresh.|Este pão está fresco.
+apple|He eats an apple after lunch.|Ele come uma maçã depois do almoço.
+rice|We have rice for dinner.|Temos arroz para o jantar.
+milk|The milk is cold.|O leite está gelado.
+egg|I want an egg for breakfast.|Quero um ovo no café da manhã.
+fish|They cook fish on Sunday.|Eles fazem peixe no domingo.
+restaurant|The restaurant opens at seven.|O restaurante abre às sete.
+menu|Can I see the menu?|Posso ver o cardápio?`,
+'Casa e rotina':`house|Their house has a small garden.|A casa deles tem um jardim pequeno.
+kitchen|She is in the kitchen.|Ela está na cozinha.
+bedroom|My bedroom is quiet.|Meu quarto é silencioso.
+door|Please close the door.|Feche a porta, por favor.
+window|The window is open.|A janela está aberta.
+chair|This chair is comfortable.|Esta cadeira é confortável.
+table|The keys are on the table.|As chaves estão na mesa.
+bed|I go to bed late.|Eu vou dormir tarde.`,
+'Trabalho e estudos':`work|I work from Monday to Friday.|Trabalho de segunda a sexta.
+job|She likes her new job.|Ela gosta do emprego novo.
+office|The office is downtown.|O escritório fica no centro.
+meeting|We have a meeting today.|Temos uma reunião hoje.
+computer|My computer is very old.|Meu computador é muito velho.
+study|I study English every night.|Estudo inglês toda noite.
+school|The school is closed on Sunday.|A escola fecha no domingo.
+book|This book is interesting.|Este livro é interessante.
+teacher|Our teacher is patient.|Nosso professor é paciente.`,
+'Pessoas e família':`friend|My friend lives near me.|Meu amigo mora perto de mim.
+mother|My mother cooks very well.|Minha mãe cozinha muito bem.
+father|His father drives a bus.|O pai dele dirige um ônibus.
+sister|Her sister is a nurse.|A irmã dela é enfermeira.
+brother|My brother plays soccer.|Meu irmão joga futebol.
+family|My family is big.|Minha família é grande.`,
+'Natureza e animais':`dog|The dog runs in the park.|O cachorro corre no parque.
+cat|The cat sleeps on the sofa.|O gato dorme no sofá.
+tree|There is a tall tree here.|Há uma árvore alta aqui.
+sea|The sea is blue today.|O mar está azul hoje.
+sun|The sun is very hot.|O sol está muito quente.
+rain|I like the sound of rain.|Gosto do som da chuva.`
+}).flatMap(([cat,t])=>t.split('\n').map(l=>{const [w,en,pt]=l.split('|');return [w,{cat,en,pt}]})));
+const BYLESSON=['Conversa','Conversa','Alfabeto','Números e tempo','Números e tempo','Pessoas e família','Outros','Pessoas e família','Casa e rotina'];
+const EXC={student:'Trabalho e estudos',teacher:'Trabalho e estudos',book:'Trabalho e estudos',work:'Trabalho e estudos',study:'Trabalho e estudos','at home':'Casa e rotina',it:'Conversa',ship:'Viagens',sheep:'Natureza e animais',cat:'Natureza e animais',food:'Comida',water:'Comida',house:'Casa e rotina',think:'Conversa'};
+const course=()=>L.flatMap((l,i)=>l.v.map(w=>({w,k:focusKey(w[0]),cat:EXC[w[0]]||BYLESSON[i]||'Outros'})));
+const catOf=k=>S.focus?.[k]?.cat||BANK[k]?.cat||course().find(c=>c.k===k)?.cat||'Outros';
+function addFocus(k,pt,ex,cat){if(S.focus?.[k])return;(S.focus??={})[k]={pt,ex:ex||'',ok:[],cat:cat||catOf(k)};S.cards['f:'+k]={q:'Em inglês: '+pt,a:k,say:k,due:0,int:0};save()}
+function catSelect(value,fn){const s=document.createElement('select');s.setAttribute('aria-label','Categoria');s.style.cssText='font:inherit;padding:8px;max-width:100%';CATS.forEach(c=>s.add(new Option(c,c,false,c===value)));if(fn)s.onchange=()=>fn(s.value);return s}
+function tabs(names,current,fn){const d=el('','div','opts');names.forEach(n=>{const b=btn(n,()=>fn(n),n===current?'go':'');b.setAttribute('aria-pressed',n===current);d.append(b)});return d}
+let vocabCat='Conversa';
+function subnav(current){clear();el('<h2>Vocabulário</h2>','div','');tabs(['Palavras','Expansão de vocabulário'],current,n=>n==='Palavras'?words():expansion())}
+function words(){subnav('Palavras');
+const all=()=>{const base=course(),known=new Set(base.map(c=>c.k));Object.entries(S.focus||{}).forEach(([k,v])=>{if(!known.has(k))base.push({w:[k,v.pt,'',v.ex||''],k,extra:true})});base.forEach(c=>{if(S.focus?.[c.k])c.cat=catOf(c.k)});return base};
+tabs(['Todas',...CATS.filter(c=>all().some(x=>x.cat===c||(x.extra&&catOf(x.k)===c)))],vocabCat,n=>{vocabCat=n;words()});
+const b=el('<input aria-label="Buscar palavra" placeholder="Buscar em inglês ou português">'),list=el('','div',''),q=b.querySelector('input');
+let refresh=()=>{};
+const show=()=>{list.innerHTML='';list.className='grid';all().filter(x=>(q.value.trim()||vocabCat==='Todas'||x.cat===vocabCat)&&norm(x.w[0]+' '+x.w[1]).includes(norm(q.value))).forEach(({w,k,cat})=>{const r=document.createElement('details');r.className='word';r.innerHTML=`<summary><b>${esc(w[0])}</b>${S.focus?.[k]?' <span class="ok" title="Em reforço">★</span>':''}<br><span class="mute">${esc(w[1])}</span></summary>${w[3]?'<p>'+esc(w[3])+(w[5]?'<br><small class="mute">'+esc(w[5])+'</small>':'')+'</p>':''}`;const a=document.createElement('div');a.className='opts';a.append(btn('Ouvir',()=>say(w[0]+'.')));
+if(S.focus?.[k])a.append(catSelect(catOf(k),v=>{S.focus[k].cat=v;save();words()}));else a.append(btn('Reforçar',()=>{addFocus(k,w[1],w[3],cat);refresh();show();list.querySelector(`[data-k="${CSS.escape(k)}"]`)?.setAttribute('open','')}));r.dataset.k=k;r.append(a);list.append(r)})};
+q.oninput=show;refresh=dictUI(b,q,()=>show());show()}
+Object.entries({
+hill:['Outros','Our house is at the top of a hill.','Nossa casa fica no alto de uma colina.'],
+sheltered:['Outros','We wait in a sheltered place until the rain stops.','Esperamos num lugar protegido até a chuva parar.'],
+provide:['Trabalho e estudos','My job helps me provide for my family.','Meu trabalho me ajuda a sustentar minha família.'],
+cover:['Casa e rotina','I put a cover on the pot while the rice cooks.','Coloco uma tampa na panela enquanto o arroz cozinha.'],
+money:['Outros','I save a little money every month.','Guardo um pouco de dinheiro todo mês.'],
+help:['Pessoas e família','Can you help me carry these bags?','Você pode me ajudar a carregar estas sacolas?'],
+tired:['Casa e rotina','I am tired after a long day.','Estou cansado depois de um dia longo.'],
+happy:['Pessoas e família','We are happy to see you.','Estamos felizes em ver você.'],
+market:['Comida','I buy fruit at the market on Saturday.','Compro frutas na feira no sábado.'],
+phone:['Outros','My phone is in my pocket.','Meu celular está no meu bolso.']
+}).forEach(([w,[cat,en,pt]])=>BANK[w]={cat,en,pt});
+const OPEN={'Conversa':['I meet my neighbor on the street.','Encontro meu vizinho na rua.'],'Pessoas e família':['On Sunday, my family gets together.','No domingo, minha família se reúne.'],'Casa e rotina':['It is a quiet evening at home.','É uma noite tranquila em casa.'],'Comida':['It is lunch time.','É hora do almoço.'],'Viagens':['We are planning a weekend away.','Estamos planejando um fim de semana fora.'],'Trabalho e estudos':['Monday is a busy day for me.','Segunda-feira é um dia corrido para mim.'],'Natureza e animais':['In the afternoon, I go for a walk.','À tarde, saio para caminhar.'],'Outros':['Here is something from my day.','Aqui vai um pouco do meu dia.']};
+const wordRe=k=>new RegExp('(?<![\\p{L}])'+reEsc(k)+'(s|es)?(?![\\p{L}])','iu');
+function sentenceFor(k,v){const re=wordRe(k);
+if(v.own&&re.test(v.own))return{en:v.own};
+if(BANK[k])return BANK[k];
+const c=course().find(c=>c.k===k);if(c&&re.test(c.w[3]))return{en:c.w[3],pt:c.w[5]};
+if(v.ex&&/^[A-Z].{15,}[.!?]$/.test(v.ex)&&re.test(v.ex))return{en:v.ex};
+return null}
+const BASIC=['a','an','the','i','is','am','are','to','of','in','on','at','and','my'];
+function knows(t){const set=new Set([...BASIC,...(S.known||[])]);course().forEach(c=>{if(passed(L.findIndex(l=>l.v.includes(c.w))))(c.k.match(/[a-z']+/g)||[]).forEach(x=>set.add(x))});Object.entries(S.focus||{}).forEach(([k,v])=>{if(v.ok.length>=3)set.add(k)});const w=t.toLowerCase();return set.has(w)||set.has(w.replace(/s$/,''))||set.has(w.replace(/es$/,''))}
+const tip=document.createElement('div');tip.setAttribute('role','tooltip');tip.hidden=true;tip.style.cssText='position:fixed;z-index:9;background:var(--ink);color:var(--bg);padding:6px 10px;border-radius:8px;max-width:240px;pointer-events:none';document.body.append(tip);
+const hideTip=()=>tip.hidden=true;addEventListener('scroll',hideTip,{passive:true});
+function showTip(b){tip.textContent=b.dataset.pt;tip.hidden=false;const r=b.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(r.left,innerWidth-tip.offsetWidth-8))+'px';tip.style.top=(r.top>48?r.top-tip.offsetHeight-6:r.bottom+6)+'px'}
+function marked(text){const keys=Object.keys(S.focus||{}).filter(k=>k.length>1).sort((a,b)=>b.length-a.length);
+const re=new RegExp('(?<![\\p{L}])('+[...keys.map(k=>reEsc(k)+'(?:s|es)?'),"[A-Za-z]+(?:'[A-Za-z]+)?"].join('|')+')(?![\\p{L}])','giu');
+return text.split(re).map((part,i)=>{if(!(i%2))return esc(part);const low=part.toLowerCase(),k=keys.find(k=>low===k||low===k+'s'||low===k+'es');
+if(k&&S.focus[k].ok.length<3)return `<button type="button" class="tip" data-pt="${esc(S.focus[k].pt)}">${esc(part)}</button>`;
+return knows(part)?esc(part):`<button type="button" class="new" data-w="${esc(low)}">${esc(part)}</button>`}).join('')}
+function newWord(w,sentence,cat){hideTip();document.getElementById('nw')?.remove();const d=el(`<b>${esc(w)}</b>`);d.id='nw';d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;max-width:640px;margin:auto;border:2px solid var(--red);z-index:8';
+const n=document.createElement('input');n.setAttribute('aria-label','Tradução em português');n.placeholder='Buscando tradução…';
+const known=BANK[w]?null:course().find(c=>c.k===w);if(known)n.value=known.w[1];else translate(w).then(t=>{if(!n.value)n.value=t;n.placeholder='Tradução'}).catch(()=>n.placeholder='Sem internet: escreva a tradução');
+const a=document.createElement('div');a.className='opts';
+a.append(btn('Adicionar ao vocabulário',()=>{const pt=n.value.trim();if(!pt)return warn('Escreva a tradução antes de adicionar.');warn('');addFocus(w,pt,sentence,cat);expansion()},'go'),btn('Já conheço',()=>{(S.known??=[]).push(w);save();expansion()}),btn('Ouvir',()=>say(w)),btn('Fechar',()=>d.remove()));d.append(n,a)}
+const aiPrompt=()=>`Escreva um texto curto e cotidiano em inglês (nível A1/A2), com começo, meio e fim, usando todas estas palavras: ${Object.entries(S.focus||{}).filter(([,v])=>v.ok.length<3).map(([k])=>k).join(', ')}. Responda somente com uma frase por linha, no formato: frase em inglês | tradução em português. Coloque todas as linhas dentro de um bloco de código.`;
+function parseStory(text){
+if(/Responda somente com|Escreva um texto curto e cotidiano/.test(text))return[];
+const lines=text.replace(/\r/g,'').split('\n').map(l=>l.replace(/\*\*/g,'').replace(/^\s*(?:>|[-*•]\s|\d+[.)]\s)\s*/,'').trim()).filter(l=>l&&!/^```|^[|:\-\s]+$/.test(l));
+const pairs=sep=>lines.map(l=>l.split(sep).map(c=>c.trim()).filter(c=>c&&!/^\d+[.)]?$/.test(c))).filter(c=>c.length===2&&!/^(english|inglês|frase em inglês)$/i.test(c[0])).map(([en,pt])=>({en,pt}));
+for(const sep of [/[|\t]/,/\s[—–-]\s/]){const p=pairs(sep);if(p.length&&p.length>=lines.length/2)return p}
+const isPt=l=>/[ãõáéíóúâêôç]|\b(o|os|um|uma|que|não|eu|ele|ela|nós|de|da|em|para|com)\b/i.test(l);
+const clean=lines.filter(l=>/[.!?]["”')]?$/.test(l)),out=[];
+for(let i=0;i<clean.length;i++){if(isPt(clean[i]))continue;const en=clean[i],pt=clean[i+1]&&isPt(clean[i+1])?clean[++i].replace(/^\((.*)\)$/,'$1'):'';
+(pt?[en]:en.split(/(?<=[.!?])\s+/)).forEach(e=>out.push({en:e,pt}))}
+return out}
+function expansion(){subnav('Expansão de vocabulário');const entries=Object.entries(S.focus||{});
+if(!entries.length){el('<p>Toque em <b>Reforçar</b> em uma palavra, na sub-aba Palavras, para criar seu primeiro texto.</p>');return}
+el('<p class="mute"><span style="color:var(--red)">Vermelho</span>: palavra nova, toque para adicionar. <span class="ok">Verde</span>: em estudo, toque para ver a tradução.</p>','div','');
+$('app').append(btn('Treinar minhas palavras',practice,'go'));
+const ai=el(`<h3>Criar uma história com o Claude</h3><p class="mute">Copie o pedido, envie ao Claude e cole a resposta abaixo.</p>`);
+const paste=document.createElement('textarea');paste.rows=4;paste.placeholder='Cole aqui a resposta do Claude';paste.setAttribute('aria-label','Resposta do Claude');
+ai.append(btn('Copiar pedido e abrir o Claude',ev=>{const text=aiPrompt();window.open('https://claude.ai/new','_blank','noopener');
+(navigator.clipboard?.writeText(text)||Promise.reject()).then(()=>ev.target.textContent='Pedido copiado: cole no Claude',()=>{const t=document.createElement('textarea');t.rows=4;t.readOnly=true;t.value=text;ai.insertBefore(t,paste);t.select();warn('Não consegui copiar sozinho. Copie o texto selecionado com Ctrl+C.')})},'go'),paste,btn('Usar esta história',()=>{const p=parseStory(paste.value);if(!p.length){msg.textContent=paste.value.trim()?'Não reconheci uma história nesse texto. Cole a resposta do Claude, e não o pedido.':'Cole a resposta do Claude na caixa acima.';return}S.story=p;save();expansion();document.getElementById('story')?.scrollIntoView()}));
+const msg=document.createElement('p');msg.className='no';msg.setAttribute('role','alert');ai.append(msg);
+const all=[];
+const block=(title,pairs,cat)=>{const box=el(`<h3>${esc(title)}</h3>`);pairs.forEach((p,i)=>{const s=document.createElement('span');s.innerHTML=marked(p.en)+' ';s.querySelectorAll('.new').forEach(b=>b.onclick=()=>newWord(b.dataset.w,p.en,cat));box.append(s)});const a=document.createElement('div');a.className='opts';a.append(btn('Ouvir o texto',()=>say(pairs.map(p=>p.en).join(' '),.8)));box.append(a);all.push({title,pairs});return a};
+if(S.story?.length){const a=block('Minha história',S.story);a.parentNode.id='story';a.append(btn('Apagar história',()=>{delete S.story;save();expansion()}))}
+const used=new Set((S.story||[]).map(p=>p.en)),missing=[];
+CATS.forEach(cat=>{const pairs=[];entries.filter(([k])=>catOf(k)===cat).forEach(([k,v])=>{if((S.story||[]).some(p=>wordRe(k).test(p.en)))return;const p=sentenceFor(k,v);if(!p)return missing.push(k);if(!used.has(p.en)){used.add(p.en);pairs.push(p)}});
+if(pairs.length){const o=OPEN[cat];block(cat,o?[{en:o[0],pt:o[1]},...pairs]:pairs,cat)}});
+if(missing.length)el('<p class="mute">Ainda sem frase: <b>'+missing.map(esc).join(', ')+'</b>. Crie uma história com o Claude para incluí-las.</p>','div','');
+const d=el('<summary>Ver tradução completa</summary><div>Carregando…</div>','details');let done=false;
+d.ontoggle=()=>{if(!d.open||done)return;done=true;Promise.all(all.map(async({title,pairs})=>{const t=await Promise.all(pairs.map(p=>p.pt||translate(p.en).catch(()=>{done=false;return '[sem tradução agora: '+p.en+']'})));return '<h3>'+esc(title)+'</h3><p>'+esc(t.join(' '))+'</p>'})).then(h=>d.querySelector('div').innerHTML=h.join(''))};
+$('app').querySelectorAll('.tip').forEach(b=>{b.onmouseenter=b.onfocus=b.onclick=()=>showTip(b);b.onmouseleave=b.onblur=hideTip})}
+function practice(){const words=mix(Object.entries(S.focus||{}).filter(([,v])=>v.ok.length<3)).slice(0,6);
+if(!words.length){clear();el('<h2>Nenhuma palavra em estudo</h2><p>Adicione palavras ao vocabulário para treinar.</p>');return}
+const others=[...new Set([...Object.values(S.focus).map(v=>v.pt),...course().map(c=>c.w[1])])],failed=new Set,q=[];
+words.forEach(([k,v])=>{q.push({k,h:`O que significa “${k}”?`,a:v.pt,o:mix([v.pt,...mix(others.filter(x=>x!==v.pt)).slice(0,2)])});const p=sentenceFor(k,v)||(S.story||[]).find(p=>wordRe(k).test(p.en));
+q.push(p?{k,h:'Complete: '+p.en.replace(wordRe(k),'___'),a:p.en.match(wordRe(k))[0]}:{k,h:'Ouça e escreva.',a:k,audio:true})});
+let i=0,hits=0;(function show(){clear();if(i===q.length){words.forEach(([k,v])=>{if(!failed.has(k)&&!v.ok.includes(day()))v.ok.push(day())});mark();el(`<h2>${hits} de ${q.length}</h2><p>Cada palavra sem erro conta um dia de acerto. Com 3 dias, ela fica dominada.</p>`);$('app').append(btn('Voltar ao texto',expansion,'go'),btn('Treinar de novo',practice));return}
+const x=q[i],b=el(`<p class="mute">Minhas palavras: ${i+1} de ${q.length}</p><h2>${esc(x.h)}</h2>`);let done=false;
+const check=val=>{if(done||!val.trim())return;done=true;const ok=norm(val)===norm(x.a);if(ok)hits++;else failed.add(x.k);b.querySelectorAll('button,input').forEach(e=>e.disabled=true);b.insertAdjacentHTML('beforeend',`<p class="${ok?'ok':'no'}" role="status">${ok?'Certo.':'Resposta: '+esc(x.a)}</p>`);b.append(btn('Próximo',()=>{i++;show()},'go'))};
+if(x.audio)b.append(btn('Ouvir',()=>say(x.a,.7)));
+if(x.o){const o=document.createElement('div');o.className='opts';x.o.forEach(t=>o.append(btn(t,()=>check(t))));b.append(o)}else{const n=document.createElement('input');n.setAttribute('aria-label','Sua resposta');n.onkeydown=e=>{if(e.key==='Enter')check(n.value)};b.append(n,btn('Verificar',()=>check(n.value),'go'));n.focus()}})()}
+function duel(){clear();const b=el(`<h2>Desafio de 60 segundos</h2><p>Escolha a palavra em inglês. Seu recorde: ${Number(S.record)||0}.</p>`);
+b.append(btn('Começar',()=>{const seen=L.filter((_,i)=>S.done[i]),all=(seen.length?seen:L.slice(0,1)).flatMap(l=>l.v),end=Date.now()+6e4;let n=0;(function ask(){clear();if(Date.now()>=end){const rec=n>(S.record||0);if(rec)S.record=n;mark();el(`<h2>${n} acerto(s)</h2><p>${rec?'Novo recorde.':'Recorde: '+Number(S.record||0)+'.'}</p>`);$('app').append(btn('Jogar de novo',duel,'go'));return}
+const [w,...rest]=mix(all),c=el(`<p class="mute">Acertos: ${n}. Restam ${Math.ceil((end-Date.now())/1000)} s.</p><h2>${w[1]}</h2>`);mix([w,...rest.slice(0,3)]).forEach(o=>c.append(btn(o[0],()=>{if(o===w&&Date.now()<end)n++;ask()})))})()},'go'))}
+const R=[
+{t:'A0: My friend Leo',text:`This is Leo. He is my friend. He is twenty years old. He is from Brazil. Leo is a student. His house is small. His cat is in the house. The cat's name is Mimi.`,
+g:[['friend','amigo'],['student','estudante'],['small','pequeno']],
+x:[['Quantos anos Leo tem?','20','12','30'],['De onde ele é?','Do Brasil','Da Inglaterra','Do Canadá'],['O que Leo faz?','É estudante','É professor','É enfermeiro'],['Como é a casa?','Pequena','Grande','Nova'],['Quem é Mimi?','O gato','A irmã','A mãe']]},
+{t:'A1: A busy morning',text:`Julia lives in a small apartment with her brother. Every day, she wakes up at six. First, she takes a shower. Then she makes coffee and has breakfast. Her brother usually sleeps until eight because he works at night.\n\nJulia goes to work by bus. She works in a bakery near the park. She likes her job because the people are friendly and the bread smells great. After work, she studies English for thirty minutes.`,
+g:[['until','até'],['bakery','padaria'],['near','perto de'],['smells','cheira'],['friendly','simpático']],
+x:[['A que horas Julia acorda?','Às seis','Às oito','Às sete'],['Por que o irmão dorme até mais tarde?','Trabalha à noite','Está doente','Não trabalha'],['Como ela vai ao trabalho?','De ônibus','A pé','De carro'],['Onde ela trabalha?','Numa padaria','Num banco','Numa escola'],['O que ela faz depois do trabalho?','Estuda inglês','Dorme','Faz pão']]},
+{t:'A2: The wrong train',text:`Last Saturday, Marcos decided to visit an old friend in another city. He woke up late, packed his bag quickly and ran to the station. There were two trains on the platform, and he got on the first one without checking the sign.\n\nAfter twenty minutes, he looked out of the window and saw the sea. His friend lived in the mountains! Marcos asked a woman for help. She smiled and told him to get off at the next stop. The next train back was not until four o'clock, so he walked to the beach, ate some fresh fish and took a lot of pictures. In the evening, he called his friend and said, "I will be late, but I have a great story for you."`,
+g:[['packed','arrumou a mala'],['platform','plataforma'],['sign','placa'],['get off','descer'],['fresh','fresco']],
+x:[['Por que Marcos pegou o trem errado?','Não conferiu a placa','O amigo se enganou','A plataforma fechou'],['Como ele percebeu o erro?','Viu o mar','Viu montanhas','O cobrador avisou'],['O que a mulher sugeriu?','Descer na próxima parada','Ir até o fim','Pegar um ônibus'],['O que ele fez enquanto esperava?','Foi à praia','Ficou na estação','Voltou para casa'],['Como ele encarou o atraso?','Aproveitou o imprevisto','Ficou furioso','Desistiu da visita']]},
+{t:'B1: Working from the kitchen table',text:`When Priya's company allowed her to work from home, she thought it was the best news she had ever received. She would no longer spend two hours a day in traffic, and she could finally have lunch with her children. For the first few weeks, everything seemed perfect.\n\nHowever, she soon noticed some problems. Because her laptop was always on the kitchen table, she kept answering messages late at night. She also missed the short conversations with colleagues that often helped her solve difficult tasks. Instead of asking a quick question, she now had to write an email and wait.\n\nPriya did not want to go back to the office full time, so she made a few changes. She set an alarm to mark the end of the day, moved her computer to a corner of the bedroom and agreed to meet her team every Thursday. "Working from home is not automatically better," she says. "You have to design it."`,
+g:[['allowed','permitiu'],['no longer','não mais'],['however','porém'],['missed','sentiu falta de'],['full time','em tempo integral']],
+x:[['O que animou Priya no início?','Evitar o trânsito e almoçar com os filhos','Ganhar um salário maior','Trocar de equipe'],['Que hábito ruim surgiu?','Responder mensagens tarde da noite','Pular o almoço','Acordar tarde'],['Do que ela sentiu falta?','Conversas rápidas com colegas','O trajeto','A mesa do escritório'],['Qual mudança ela fez?','Encontrar a equipe às quintas','Voltar em tempo integral','Desligar o e-mail'],['O que significa “you have to design it”?','É preciso organizar a rotina','É preciso desenhar móveis','O escritório é sempre melhor']]},
+{t:'B2: The cost of free',text:`Few people would hand a stranger a list of the places they visit, the products they consider buying and the hours at which they cannot sleep. Yet many of us share precisely this information every day, in exchange for services that appear to cost nothing.\n\nThe arrangement is not necessarily unfair. Free maps, email and video lessons have opened doors for millions who could not have paid for them. The difficulty is that the price is largely invisible. A subscription shows up on a bank statement, whereas the gradual loss of privacy does not. As a result, users rarely compare what they give with what they receive.\n\nSome argue that longer privacy policies will solve the problem. In practice, documents that almost nobody reads protect companies better than customers. A more promising approach would be to limit what can be collected in the first place, and to make the safest option the default. People should not need a law degree, or an entire free afternoon, to be left alone.`,
+g:[['yet','no entanto'],['whereas','ao passo que'],['bank statement','extrato bancário'],['default','padrão'],['largely','em grande parte']],
+x:[['What is the main point?','The hidden price of free services deserves limits','All free services should disappear','Subscriptions are always cheaper'],['Which benefit of free services is mentioned?','Access for people who could not pay','Better privacy','Faster internet'],['Why is the price hard to notice?','It does not show up like a payment','It is charged once a year','Banks hide it'],['What does the author think of long privacy policies?','They mainly protect companies','They solve the problem','They should be longer'],['What does the author propose?','Collect less and make safety the default','Require a law degree','Ban email']]},
+{t:'C1: In praise of not knowing',text:`Expertise is usually pictured as a steady accumulation of answers. Watch an accomplished doctor or engineer at work, however, and what stands out is often the quality of their hesitation. Where a novice sees a familiar case and rushes to name it, the veteran lingers over the detail that does not quite fit.\n\nThis is harder than it sounds. Institutions tend to reward fluency: the colleague who replies instantly seems competent, while the one who says "I am not sure yet" risks looking unprepared. Little wonder, then, that people learn to disguise doubt. The trouble is that doubt which cannot be voiced cannot be examined, and errors that might have been caught in conversation surface later, when they are far more expensive.\n\nNone of this amounts to a defence of indecision. Endless deliberation is merely another way of avoiding responsibility. The skill lies in being explicit about what is known, what is assumed and what would change one's mind, and then acting nonetheless. Seen this way, admitting ignorance is not the opposite of authority. It may well be one of the few reliable signs of it.`,
+g:[['lingers over','se detém em'],['little wonder','não admira'],['surface','vir à tona'],['amounts to','equivale a'],['nonetheless','mesmo assim']],
+x:[['How does the veteran differ from the novice?','By examining what does not fit','By answering faster','By avoiding hard cases'],['Why do people hide doubt?','Quick answers are seen as competence','Doubt is forbidden','They never feel it'],['What happens to unspoken doubt?','Mistakes appear later and cost more','It disappears safely','It improves decisions'],['What is the view on endless deliberation?','It is a way to dodge responsibility','It is true expertise','It is unavoidable'],['Which sentence sums up the text?','Honest uncertainty can signal authority','Experts should never decide','Fluency proves knowledge']]}];
+function reading(){clear();el('<h2>Leitura</h2><p>Os textos crescem em tamanho e dificuldade. Acerte pelo menos 80% para abrir o próximo. Os níveis são aproximados.</p>','div','');const c=el('');R.forEach((t,i)=>{const lock=i>0&&!((S.read?.[i-1]||0)>=80),r=document.createElement('div');r.className='row';r.innerHTML=`<span>${t.t}<br><small class="mute">${t.text.split(/\s+/).length} palavras, ${(hl(t.text).match(/<mark>/g)||[]).length} destaque(s)${S.read?.[i]!=null?', melhor nota '+Number(S.read[i])+'%':''}</small></span>`;const b=btn('Ler',()=>read(i));b.disabled=lock;r.append(b);c.append(r)})}
+function read(i){clear();const t=R[i],a=el(`<h2>${t.t}</h2><p style="white-space:pre-line">${hl(t.text)}</p><details><summary>Glossário</summary>${t.g.map(w=>`<div><b>${w[0]}</b>: ${w[1]}</div>`).join('')}</details>`);a.append(btn('Ouvir o texto',()=>say(t.text,.8)),btn('Parar',()=>window.speechSynthesis&&speechSynthesis.cancel()));
+const qs=t.x.map(([q,...o],n)=>{const b=el(`<p><b>${n+1}. ${q}</b></p>`);mix(o).forEach(v=>{const l=document.createElement('label');l.style.display='block';l.innerHTML=`<input type="radio" name="q${n}" style="width:auto"> <span>${v}</span>`;l.firstChild.value=v;b.append(l)});return{b,ok:o[0]}});
+const send=btn('Enviar respostas',()=>{const sel=qs.map(q=>q.b.querySelector('input:checked'));if(sel.some(x=>!x))return warn('Responda todas as perguntas.');warn('');let h=0;qs.forEach((q,n)=>{const ok=sel[n].value===q.ok;if(ok)h++;q.b.querySelectorAll('input').forEach(x=>x.disabled=true);q.b.insertAdjacentHTML('beforeend',`<p class="${ok?'ok':'no'}">${ok?'Certo.':'Resposta correta: '+q.ok}</p>`)});const p=Math.round(h/qs.length*100);(S.read??={})[i]=Math.max(S.read?.[i]||0,p);t.g.forEach(w=>{S.cards['r'+i+':'+w[0]]??={q:'Em inglês: '+w[1],a:w[0],say:w[0],due:0,int:0}});mark();send.remove();el(`<h2>${p}%</h2><p>${p>=80?'Próximo texto liberado.':'Releia e tente de novo.'} O glossário foi para a revisão.</p>`);$('app').append(btn('Voltar à leitura',reading,'go'))},'go');$('app').append(send)}
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function hl(text){const w=Object.entries(S.focus||{}).filter(([k,v])=>k.length>1&&v.ok.length<3).map(([k])=>reEsc(k));return w.length?text.replace(new RegExp('\\b('+w.join('|')+')(s|es)?\\b','gi'),'<mark>$&</mark>'):text}
+function dictUI(box,q,changed){const out=el('','div',''),mine=el('','div','');
+const list=()=>{mine.innerHTML='';const all=Object.entries(S.focus||{});if(!all.length)return;mine.innerHTML='<h3>Palavras em reforço</h3>';
+const sentences=[...R.map(t=>t.text),...L.map(l=>l.d)].join(' ').split(/(?<=[.!?])\s+/);
+all.forEach(([w,v])=>{const ctx=sentences.filter(s=>new RegExp('\\b'+reEsc(w)+'(s|es)?\\b','i').test(s)).slice(0,3);if(v.ex)ctx.push(v.ex);const d=document.createElement('div');d.className='box';d.innerHTML=`<b>${esc(w)}</b>: ${esc(v.pt)} (${v.ok.length>=3?'dominada':v.ok.length+' de 3 dias com acerto'})${ctx.map(s=>'<p>'+hl(esc(s))+'</p>').join('')}`;d.querySelectorAll('p').forEach((p,n)=>p.after(btn('Ouvir frase',()=>say(ctx[n],.85))));const acts=document.createElement('div');acts.className='opts';
+acts.append(btn('Traduzir frases',ev=>{ev.target.disabled=true;d.querySelectorAll('p').forEach(p=>translate(p.textContent).then(x=>p.insertAdjacentHTML('beforeend','<br><small>'+esc(x)+'</small>')).catch(()=>warn('A tradução precisa de internet e do arquivo baixado.')))}),btn('Ouvir palavra',()=>say(w)),btn('Tirar do reforço',()=>{delete S.focus[w];delete S.cards['f:'+w];save();list();changed()}));d.append(acts);mine.append(d)})};
+const get=async u=>{const r=await fetch(u);if(!r.ok)throw 0;return r.json()};
+const search=async()=>{const term=q.value.trim().toLowerCase();if(!term||term.length>60)return warn('Digite uma palavra ou expressão curta em inglês.');warn('');out.textContent='Buscando…';
+const [tr,di]=await Promise.allSettled([get('https://api.mymemory.translated.net/get?langpair=en|pt-BR&q='+encodeURIComponent(term)),get('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(term))]);
+const pt=tr.status==='fulfilled'&&Number(tr.value.responseStatus)===200?tr.value.responseData.translatedText:'',e=di.status==='fulfilled'?di.value[0]:null,m=e?.meanings?.[0],def=m?.definitions?.[0];
+out.innerHTML=`<div class="box"><h3>${esc(term)}</h3><p>${pt?'Tradução automática: '+esc(pt):'Tradução indisponível.'}</p>${e?`<p>${esc(e.phonetic||'')} ${esc(m?.partOfSpeech||'')}<br>${esc(def?.definition||'')}</p><p class="mute">${esc(def?.example||'')}</p>`:'<p class="mute">Sem verbete no dicionário. A busca precisa de internet e do arquivo baixado. Confira também a grafia.</p>'}</div>`;
+const b=out.firstChild;[['Definição',def?.definition],['Exemplo',def?.example]].forEach(([n,t])=>t&&translate(t).then(x=>{const p=document.createElement('p');p.textContent=n+' em português: '+x;b.append(p)}).catch(()=>{}));b.append(btn('Ouvir',()=>say(term)));const mineT=document.createElement('input');mineT.value=pt;mineT.placeholder='Escreva a tradução em português';mineT.setAttribute('aria-label','Tradução em português');
+const cs=catSelect(catOf(focusKey(term)));
+b.append(mineT,cs,btn('Reforçar esta palavra',()=>{const t=mineT.value.trim(),k=focusKey(term);if(!t)return warn('Escreva a tradução para reforçar.');warn('');if(S.focus?.[k])return warn('Essa palavra já está em reforço.');addFocus(k,t,def?.example,cs.value);list();changed()},'go'))};
+box.append(btn('Buscar no dicionário',search,'go'));q.onkeydown=ev=>{if(ev.key==='Enter')search()};list();return list}
+const G=[
+[['Quando usar|Expressão','Em qualquer situação|Hello','Entre amigos|Hi','De manhã|Good morning','À tarde|Good afternoon','Ao chegar à noite|Good evening','Ao se despedir à noite|Good night'],'Good night ao chegar em uma festa|Good evening'],
+[['Forma|I|You','Afirmativa|I am Ana.|You are Ana.','Negativa|I am not Ana.|You are not Ana.','Pergunta|Am I late?|Are you Ana?','Contração|I\'m|you\'re'],'Am Brazilian.|I am Brazilian.'],
+[['Letras|Som parecido','A, H, J, K|êi','B, C, D, E, G, P, T, V|í','I, Y|ái','O|ôu','Q, U, W|iú'],'Ler E como “é” ao soletrar|E soa “í”'],
+[['Números|Padrão','13 a 19|terminam em -teen','20, 30, 40|terminam em -ty','21|twenty-one (dezena + unidade)','Idade|I am + número + years old'],'I have 20 years.|I am 20 years old.'],
+[['Preposição|Use com|Exemplo','on|dias|on Friday','in|meses e anos|in May','at|horas|at six'],'in Monday|on Monday'],
+[['Pronome|Afirmativa|Negativa|Pergunta','I|I am|I am not|Am I?','He, she, it|She is|She is not|Is she?','We, you, they|They are|They are not|Are they?'],'Is raining.|It is raining.'],
+[['Som|Exemplo|Dica','i curto|ship|boca relaxada','i longo|sheep|sorriso e som esticado','TH|think|língua entre os dentes','Final consonantal|book|sem vogal depois'],'“buqui” para book|buk, parando no k'],
+[['Quem possui|Possessivo|Exemplo','I|my|my house','you|your|your house','he|his|his house','she|her|her house','it|its|its house','we|our|our house','they|their|their house'],'Julia and his mother (a mãe é de Julia)|Julia and her mother'],
+[['Sujeito|Afirmativa|Negativa|Pergunta','I, you, we, they|I work|I don\'t work|Do you work?','he, she, it|she works|she doesn\'t work|Does she work?'],'She don\'t works.|She doesn\'t work.']];
+function rules(i){const [rows,[wrong,right]]=G[i],cells=(r,tag)=>r.split('|').map(c=>`<${tag} style="text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--line)">${c}</${tag}>`).join('');
+el(`<div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%"><tr>${cells(rows[0],'th')}</tr>${rows.slice(1).map(r=>`<tr>${cells(r,'td')}</tr>`).join('')}</table></div><h3>Erro comum</h3><p class="no">Evite: ${wrong}</p><p class="ok">Correto: ${right}</p>`)}
+const spoken=d=>d.replace(/^[^:\n]{1,12}: /gm,'');
+[
+`Mike: Hey, Sara! Good to see you. How are you?
+Sara: I'm good, thanks. How about you?
+Mike: Pretty good. Busy day!
+Sara: Yeah, me too. I have to run. See you later!
+Mike: See you. Have a good night!`,
+`John: Hi, I don't think we've met. I'm John.
+Bia: Hi, John. I'm Bia.
+John: Nice to meet you. Where are you from?
+Bia: I'm from Brazil. And you?
+John: I'm from Canada. Are you a student here?
+Bia: Yes, I am. It's my first day.`,
+`Clerk: Hi there. Can I have your last name, please?
+Ana: Sure. It's Reis.
+Clerk: Sorry, how do you spell that?
+Ana: R, E, I, S.
+Clerk: Got it. Thank you. Here's your key.`,
+`Nurse: Hi, Leo. How old are you?
+Leo: I'm twenty years old.
+Nurse: Great. And is this your sister?
+Leo: Yes, she is.
+Nurse: How old is she?
+Leo: She's thirteen.`,
+`Emma: What day is it today?
+Lucas: It's Friday. Finally!
+Emma: When's your birthday again?
+Lucas: It's in July.
+Emma: Nice! Are you free on Monday?
+Lucas: Sorry, I work on Monday. How about Tuesday?`,
+`Carla: Who's that in the photo?
+Dan: That's Ana. She's a teacher.
+Carla: And the guy next to her?
+Dan: That's Tom. He isn't a teacher. He's a chef.
+Carla: Are they married?
+Dan: No, they're just friends.`,
+`Mom: Look! There's a big ship over there.
+Kid: And a sheep! Right there on the hill.
+Mom: Oh, how cute. Where's the cat?
+Kid: It's in the house. I think it's sleeping.
+Mom: Good. Let's get some food and water.`,
+`Paul: Is this your family?
+Julia: Yes! This is my mother. She's a teacher.
+Paul: And who's this?
+Julia: That's my brother. His name is Pedro.
+Paul: You two look alike!
+Julia: Everybody says that.`,
+`Nina: You look tired. What time do you wake up?
+Sam: I wake up at six every day.
+Nina: That's early! Do you work in the morning?
+Sam: Yes, I do. My sister studies at night, so the house is quiet.
+Nina: And when do you go to bed?
+Sam: Usually around eleven.`
+].forEach((d,i)=>L[i].d=d);
+[
+`Mike: Ei, Sara! Que bom te ver. Como você está?
+Sara: Estou bem, obrigada. E você?
+Mike: Muito bem. Dia corrido!
+Sara: É, o meu também. Preciso correr. Até mais!
+Mike: Até. Tenha uma boa noite!`,
+`John: Oi, acho que não nos conhecemos. Sou o John.
+Bia: Oi, John. Sou a Bia.
+John: Prazer em conhecer você. De onde você é?
+Bia: Sou do Brasil. E você?
+John: Sou do Canadá. Você é estudante aqui?
+Bia: Sou, sim. É meu primeiro dia.`,
+`Atendente: Olá. Pode me dizer seu sobrenome, por favor?
+Ana: Claro. É Reis.
+Atendente: Desculpe, como se soletra?
+Ana: R, E, I, S.
+Atendente: Entendi. Obrigado. Aqui está sua chave.`,
+`Enfermeira: Oi, Leo. Quantos anos você tem?
+Leo: Tenho vinte anos.
+Enfermeira: Ótimo. E esta é sua irmã?
+Leo: É, sim.
+Enfermeira: Quantos anos ela tem?
+Leo: Ela tem treze.`,
+`Emma: Que dia é hoje?
+Lucas: É sexta-feira. Finalmente!
+Emma: Quando é seu aniversário mesmo?
+Lucas: É em julho.
+Emma: Que legal! Você está livre na segunda?
+Lucas: Desculpe, trabalho na segunda. Que tal terça?`,
+`Carla: Quem é essa na foto?
+Dan: É a Ana. Ela é professora.
+Carla: E o rapaz ao lado dela?
+Dan: É o Tom. Ele não é professor. É chef.
+Carla: Eles são casados?
+Dan: Não, são só amigos.`,
+`Mãe: Olha! Tem um navio grande ali.
+Criança: E uma ovelha! Bem ali no morro.
+Mãe: Ah, que fofa. Onde está o gato?
+Criança: Está em casa. Acho que está dormindo.
+Mãe: Bom. Vamos buscar comida e água.`,
+`Paul: Essa é sua família?
+Julia: Sim! Esta é minha mãe. Ela é professora.
+Paul: E quem é este?
+Julia: É meu irmão. O nome dele é Pedro.
+Paul: Vocês dois se parecem!
+Julia: Todo mundo diz isso.`,
+`Nina: Você parece cansado. A que horas você acorda?
+Sam: Acordo às seis todos os dias.
+Nina: Que cedo! Você trabalha de manhã?
+Sam: Trabalho. Minha irmã estuda à noite, então a casa fica silenciosa.
+Nina: E quando você vai dormir?
+Sam: Geralmente por volta das onze.`
+].forEach((t,i)=>L[i].tr=t);
+const translate=async t=>{const r=await fetch('https://api.mymemory.translated.net/get?langpair=en|pt-BR&q='+encodeURIComponent(t.slice(0,450))),j=await r.json();if(Number(j.responseStatus)!==200)throw 0;return j.responseData.translatedText};
+[
+'Olá, Ana!|Oi, como você está?|Bom dia a todos.|Boa noite, senhor.|Boa noite, até amanhã.|Oi, Tom. Como você está?|Muito obrigado.|Tchau, até mais!',
+'Eu sou estudante.|Você é meu amigo.|Meu nome é Lucas.|Eu sou do Brasil.|Ela e eu somos brasileiros.|Sou estudante.|Prazer em conhecê-lo, John.|Oi! Qual é o seu nome?',
+'A como em “apple” (maçã).|E como em “egg” (ovo).|I como em “ice” (gelo).|G como em “good” (bom).|J como em “John” (João).|R como em “red” (vermelho).|W como em “water” (água).|Desculpe, como se soletra?',
+'Um café, por favor.|Tenho dois irmãos.|Três dias.|Cinco minutos.|Dez dólares.|Ela tem treze anos.|Tenho vinte anos.|Quantos anos você tem, Leo?',
+'Até segunda-feira.|Eu trabalho na terça.|Hoje é sexta-feira.|Domingo é ótimo.|É janeiro.|Meu aniversário é em maio.|Nós viajamos em julho.|Que dia é hoje?',
+'Ele é meu pai.|Ela é professora.|É um livro.|Nós somos amigos.|Eles estão em casa.|Ele é professor.|Ela é minha amiga.|Eu estou em casa.',
+'O navio é grande.|A ovelha é branca.|É um gato.|Este é meu livro.|A comida é boa.|Minha casa é pequena.|Acho que sim.|Água, por favor.',
+'Minha mãe é enfermeira.|O pai dele é alto.|A irmã dela tem dez anos.|Meu irmão está em casa.|Meus pais são da Bahia.|Eles têm dois filhos.|O nome dele é Paul.|O nome dela é Julia.',
+'Eu acordo às seis.|Nós tomamos café da manhã em casa.|Ela trabalha em um banco.|Eu estudo inglês à noite.|Eles vão para casa às cinco.|Eu vou dormir às onze.|Ele caminha todo dia.|Eu geralmente estudo à noite.'
+].forEach((s,i)=>s.split('|').forEach((t,j)=>L[i].v[j][5]=t));
+function backup(){clear();const b=el('<h2>Backup</h2><p>O progresso fica só neste navegador. Para guardar uma cópia, copie o texto abaixo para um arquivo. Para restaurar, cole um backup e importe.</p><textarea rows="8" aria-label="Backup em JSON"></textarea>'),t=b.querySelector('textarea');t.value=JSON.stringify(S);
+b.append(btn('Selecionar tudo',()=>t.select()),btn('Importar',()=>{try{const n=JSON.parse(t.value);if(n.version!==1||!n.done||!n.cards||!Array.isArray(n.days)||!Array.isArray(n.log))throw 0;const m=btn('Confirmar: substituir meu progresso',()=>{S=n;canSave=!!db;save();home()},'go');b.append(m)}catch(e){warn('Backup inválido. Nada foi alterado.')}}))}
+(async()=>{try{db=await open();await new Promise((ok,no)=>{const r=db.transaction('kv').objectStore('kv').get('state');r.onsuccess=()=>{if(r.result)S=r.result;ok()};r.onerror=no})}catch(e){canSave=false;warn('Não consegui acessar o armazenamento. Nada será salvo nesta visita.')}
+$('nav').append(btn('Meu curso',home),btn('Meu plano',planView),btn('Conquistas',arena),btn('Vocabulário',words),btn('Desafio',duel),btn('Leitura',reading),btn('Revisão do dia',review),btn('Backup',backup));home()})();
+</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script></body></html>
